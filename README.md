@@ -4,7 +4,9 @@
 
 Turn the YouTube tabs you’ve been saving into a queue on your Roku. Start a podcast in one click, line up videos for tonight or shuffle your favourite music while you work.
 
-Playlet Controls runs in **Chrome and Brave**. [Playlet](https://github.com/iBicha/playlet) handles ad-free playback on the TV. Once a video is in the Roku queue, you can close its tab.
+Playlet Controls is an independent **Chrome and Brave** extension. Once a video is in your Roku queue, you can close its tab.
+
+> **Built for [Playlet](https://github.com/iBicha/playlet)**, the open-source YouTube client for Roku created by [iBicha](https://github.com/iBicha). Thanks to iBicha and the Playlet contributors for the ad-free player and the local web API that makes this extension possible. [Get Playlet on your Roku →](https://github.com/iBicha/playlet#installation)
 
 [**Install with AI**](#install-with-ai) · [Manual setup](#get-started) · [See the controls](#see-the-controls) · [15-second demo](docs/demo.mp4) · [Mac and iPhone shortcuts](docs/shortcuts.md)
 
