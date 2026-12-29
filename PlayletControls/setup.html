@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Roku · Playlet Controls</title><link rel="stylesheet" href="queue.css"><link rel="stylesheet" href="setup.css"></head>
+<body><main>
+<header><img src="48.png" width="34" height="34" alt=""><h1>Playlet Controls</h1></header>
+<article>
+<h2>Connection</h2>
+<h3>Connect your Roku</h3>
+<p>Open Playlet on your TV. Connect this computer and the Roku to the same home network.</p>
+<form id="connect">
+<label for="address">Roku IP address</label>
+<div class="hint">Find it under Settings → Network → About on your Roku.</div>
+<input type="text" id="address" required autocomplete="off" spellcheck="false" inputmode="decimal" placeholder="Enter the address from your TV" maxlength="15">
+<label class="pick"><input type="checkbox" id="advanced">Advanced remote controls</label>
+<div class="hint">Optional. Adds playback speed, transport and app launch on supported setups. See the compatibility note in the README before enabling.</div>
+<details id="music"><summary>Shuffle My Music <span>Optional</span></summary>
+<label for="playlist">YouTube Replay Mix link</label>
+<input type="url" id="playlist" placeholder="Paste your playlist link" autocomplete="off" spellcheck="false">
+<p>Use the link to your Replay Mix playlist. Only its list ID is kept.</p></details>
+<aside id="result" hidden role="status"></aside>
+<button type="submit" id="save" class="primary wide">Connect to Playlet</button>
+<button type="button" id="forget" class="wide" hidden>Forget this Roku</button>
+</form>
+</article>
+<p class="privacy">Your browser asks for access to the one address you enter. Your settings stay in this browser.</p>
+</main><script src="config.js"></script><script src="setup.js"></script></body></html>

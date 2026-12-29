@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Playlet Controls",
+  "version": "2.4.0",
+  "description": "Send YouTube tabs to Playlet on Roku. Manage your queue, save videos to Watch Later and shuffle your Replay Mix.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "later.js",
+        "youtube.js"
+      ],
+      "css": [
+        "cards.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Playlet Controls \u00b7 Roku queue",
+    "default_popup": "queue.html"
+  },
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "commands": {
+    "play": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "MacCtrl+Shift+P"
+      },
+      "description": "Play this YouTube video on Roku"
+    },
+    "queue": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q",
+        "mac": "MacCtrl+Shift+Q"
+      },
+      "description": "Add this YouTube video to Playlet"
+    },
+    "later": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "MacCtrl+Shift+L"
+      },
+      "description": "Save to YouTube Watch Later"
+    }
+  },
+  "minimum_chrome_version": "120",
+  "optional_host_permissions": [
+    "http://*/*"
+  ],
+  "options_page": "setup.html"
+}

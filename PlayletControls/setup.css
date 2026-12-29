@@ -1,0 +1,13 @@
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#2c1a23 0,transparent 64%),#101114}
+main{width:472px;padding:clamp(20px,6vh,60px) 16px 24px}
+header{gap:12px;margin-bottom:22px}h1{font-size:18px}
+article{padding:24px;border-color:#3b3c43;border-radius:19px;box-shadow:0 16px 45px #0003}
+h2{margin:0 0 6px}h3{font-size:25px;font-weight:650;letter-spacing:-.8px;margin:0}
+p,.hint{color:#c1c2cd;font-size:13px;line-height:1.55}
+label{font-size:14px;font-weight:600;padding:0;margin:20px 0 4px;border:none}
+input[type=text],input[type=url]{box-sizing:border-box;width:100%;border:1px solid #51545f;border-radius:9px;padding:12px;margin-top:9px;background:#131519;color:#fff;font:14px system-ui}
+.pick{gap:9px}.pick+.hint{padding-left:25px;font-size:12px}
+summary{cursor:pointer;font-weight:600;font-size:13px}summary span{color:#b4b5bf;font-size:12px;float:right;font-weight:400}
+details{margin:18px 0;padding:15px 0;border-block:1px solid var(--line)}
+button.wide{font-size:14px;margin:5px 0;padding:12px}
+.privacy{text-align:center;font-size:12px;margin:18px 12px;color:#b0b2be}

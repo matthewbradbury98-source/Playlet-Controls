@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><title>Playlet Controls</title><link rel="stylesheet" href="queue.css"></head>
+<body><main>
+<header><img src="32.png" alt="" width="28" height="28"><h1>Playlet Controls</h1><span id="connection" role="status">Checking</span><button id="refresh" title="Refresh" aria-label="Refresh">↻</button></header>
+<div id="selected" hidden><button id="play" class="primary">Play Now</button><button id="queue">Add to Queue</button><button id="later" title="Alt/Option-click to check only">Watch Later</button></div>
+<nav aria-label="Playlet views"><button data-page="tv" aria-pressed="true">Roku</button><button data-page="tabs">Open tabs</button><button data-page="saved">Watch Later</button><button data-page="options">Settings</button></nav>
+<article id="intro" hidden><h2>Get started</h2><strong>Connect your Roku</strong><p>Open Playlet on your TV, then enter the Roku address once.</p><button id="firstSetup" class="primary wide">Set up Roku</button></article>
+<aside id="status"  role="status" hidden></aside>
+<button id="recoverRate" class="wide" hidden>Restore Up next</button><button id="undo" hidden>Undo tab close</button><button id="repair" hidden>Restore queue</button>
+<section id="tv">
+<div class="musicRow">
+<button id="shuffle" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 9 14 14 14h2m-3-3 3 3-3 3M3 19h2c2 0 3-1 5-4m4-6c2-3 3-4 5-4h2m-3-3 3 3-3 3"/></svg><span id="musicLabel">Shuffle My Music</span></button>
+<div><strong>Replay Mix</strong><small id="musicHint">Your recent favourites</small></div><button id="endMusic" hidden>End mix</button></div>
+<div id="offline" hidden><p id="reason"></p><button id="launch" class="primary">Launch Playlet</button></div>
+<div id="online" hidden>
+<article><h2 id="currentLabel">Now playing</h2><div id="playing"></div>
+<div id="transport" hidden>
+<div class="track"><progress id="progress" max="1" value="0"></progress><small id="duration"></small></div>
+<div class="flex"><button id="rewind" title="Instant replay">↶ Rewind</button><button id="toggle">Pause</button><button id="skip">Skip ⏭</button><button id="mac">Resume here</button></div>
+<div id="speedBox">
+<div class="flex speeds" id="rates" role="group" aria-label="Roku playback speed"></div>
+<small id="speedNote" role="status"></small>
+<button id="setup" hidden>Link TV for speed controls</button>
+</div>
+</div></article>
+<div class="heading"><h2 id="next">Up next</h2><button id="edit">Edit queue</button></div>
+<ol id="upcoming"></ol><p id="empty">Nothing queued yet.</p><button id="fromSaved" class="wide" hidden>Restore from Watch Later</button>
+<div id="editor" hidden><p id="notice"></p><div class="flex"><button id="cancel">Cancel</button><button id="apply" class="primary">Apply changes</button></div></div>
+</div></section>
+<section id="tabs" hidden><div class="heading"><h2 id="count">Videos in this window</h2><button id="all">Select all</button></div>
+<div id="videos" class="scroll"></div>
+<label id="closeChoice"><input type="checkbox" id="close">Also close selected tabs after both confirmations</label>
+<p id="safety">Your tabs will stay open.</p><button class="primary wide" id="send">Queue selected</button></section>
+<section id="saved" hidden>
+<div class="heading"><h2>Watch Later</h2><button id="restoreMode">Restore queue</button><a href="https://www.youtube.com/playlist?list=WL" target="_blank" rel="noreferrer">Open playlist ↗</a></div>
+<div id="restoreTools" hidden><div class="heading"><strong>Choose videos</strong><button id="nextTen">Select next 10</button></div><small id="restoreNote"></small></div>
+<input type="search" id="filter" placeholder="Find a saved video" aria-label="Find a saved video">
+<div id="list" class="scroll"></div><button id="more" hidden>Load more</button><button id="restoreApply" class="primary wide" hidden disabled>Restore selected</button>
+</section>
+<section id="options" hidden>
+<button id="configure" class="wide">Set up Roku</button>
+<p id="remoteInfo">Enable advanced controls in setup to use playback speed and the remote.</p>
+<div id="advancedOptions" hidden><h2>Playback speed · experimental</h2>
+<div class="flex speeds" id="defaults" role="group" aria-label="Default playback speed"></div>
+<p>Applies to new recorded videos while your browser is running and linked. Shuffled music stays at normal speed.</p>
+<div id="pairBox"><button class="primary wide" id="autoPair">Remember this Roku</button>
+<p>Automatic reconnection needs the optional Mac helper. A temporary TV code works without it.</p>
+<details><summary>Use a temporary TV code instead</summary><p>In Playlet, open Remote → Link with TV code.</p>
+<form id="pairForm" class="flex"><input type="text" id="code" inputmode="numeric" maxlength="18" pattern="[0-9 \-]{12,18}" autocomplete="off" aria-label="Playlet TV code" required placeholder="000 000 000 000"><button id="pair" class="primary">Link TV</button></form></details></div>
+<div id="paired" class="heading" hidden><strong id="linkMode">Playlet linked</strong><button id="unlink">Unlink</button></div>
+</div><h2>Shuffle My Music</h2><p id="mixSetup">Add your YouTube Replay Mix link in Set up Roku.</p>
+<div class="heading"><label for="size">Songs per shuffle</label><select id="size"><option>3</option><option>5</option><option selected>10</option><option>20</option><option>30</option></select>
+<button id="export">Export IDs</button></div>
+<label><input type="checkbox" id="autoMix">Auto-update Mac and iPhone shortcuts</label>
+<div class="heading" id="syncRow"><small id="syncNote" role="status"></small><button id="syncNow">Sync now</button></div>
+<p>With the optional Mac helper, checks Replay Mix every six hours while the browser is open and when you shuffle here. Music skips Watch Later.</p>
+<h2>When sending a video</h2>
+<label><input type="checkbox" id="both" disabled>Also save queued videos to YouTube Watch Later</label>
+<label id="launchOption"><input type="checkbox" id="start" disabled>Launch Playlet automatically from Roku Home</label>
+<label id="cleanupOption"><input type="checkbox" id="cleanup" disabled>Remove finished auto-saves from Watch Later</label>
+<p id="cleanupInfo">Cleanup only tracks new auto-saves during this browser session. Leave the video or Watch Later tab open. Uncertain finishes and older saves stay in your playlist.</p><p id="cleanNote"></p><small id="tracking"></small>
+<h2>Keyboard shortcuts</h2><div id="shortcuts"></div><p>Manage shortcuts in your browser’s extension settings.</p>
+</section>
+<footer><span id="deviceName">No Roku selected</span><a id="remote" target="_blank" rel="noreferrer" hidden>Full remote ↗</a></footer>
+</main><script src="config.js"></script><script src="device.js"></script><script src="preserve.js"></script><script src="queue.js"></script></body></html>

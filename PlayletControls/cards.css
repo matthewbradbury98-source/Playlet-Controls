@@ -1,0 +1,14 @@
+/* An old extension context may still own a shadow root until a tab reloads.
+   Keep its host mounted so the old observer cannot repeatedly put it back. */
+playlet-pair:not([data-pc-version="2.4.0"]) { display:none !important; }
+[data-pc-yt-target] { position:relative !important; }
+[data-pc-yt-target] > playlet-pair {
+  position:absolute !important; top:6px; left:6px; z-index:20;
+  max-width:calc(100% - 40px); opacity:0; pointer-events:none;
+  transition:opacity 100ms ease;
+}
+[data-pc-yt-target]:is(:hover,:focus-within) > playlet-pair,
+[data-pc-yt-target] > playlet-pair[busy] { opacity:1; pointer-events:auto; }
+@media (hover:none) { [data-pc-yt-target] > playlet-pair {opacity:1;pointer-events:auto} }
+@media (prefers-reduced-motion:reduce) { [data-pc-yt-target] > playlet-pair {transition:none} }
+playlet-pair[data-pc-version="2.4.0"]{display:block!important}
