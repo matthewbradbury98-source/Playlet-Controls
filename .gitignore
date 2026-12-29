@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.shortcut
+*.plist
+Playlet-Music.txt
+.env*
+*.local.*
+node_modules/
+coverage/
+out/
+local/
+**/NativeMessagingHosts/*.json
+**/NativeMessagingHosts/*.conf
