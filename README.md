@@ -6,13 +6,21 @@ Turn the YouTube tabs you’ve been saving into a queue on your Roku. Start a po
 
 Playlet Controls runs in **Chrome and Brave**. [Playlet](https://github.com/iBicha/playlet) handles ad-free playback on the TV. Once a video is in the Roku queue, you can close its tab.
 
-[Get started](#get-started) · [Watch the 15-second demo](docs/demo.mp4) · [See the controls](#see-the-controls) · [Mac and iPhone shortcuts](docs/shortcuts.md)
+[**Install with AI**](#install-with-ai) · [Manual setup](#get-started) · [See the controls](#see-the-controls) · [15-second demo](docs/demo.mp4) · [Mac and iPhone shortcuts](docs/shortcuts.md)
 
-![A 15-second tour of selecting YouTube tabs, playing a podcast, shuffling music, restoring Watch Later and connecting a Roku](docs/demo.gif)
+## YouTube in Brave
+
+**Queue a video without opening another tab.** Hover over a search result or use Tab to reveal the three shortcuts. The middle icon, highlighted in blue below, adds the video to your Roku queue.
+
+![YouTube search in Brave with Add to Queue focused between Play Now and Watch Later on the first thumbnail](docs/brave-youtube-search.jpg)
 
 ## From YouTube to your TV in one click
 
-<p><img src="docs/buttons.png" alt="The Playlet row on YouTube with Play Now, Add to Queue and Watch Later" width="566"></p>
+**Already watching?** Choose **Play Now** under the title to pick up on your TV where you left off. Choose **Add to Queue** to line it up after whatever’s playing on your TV.
+
+![A YouTube video open in Brave with Play Now, Add to Queue and Watch Later directly beneath the title](docs/brave-youtube-video.jpg)
+
+*Both Brave screenshots show [NASA Goddard’s view of the Sun in 4K](https://www.youtube.com/watch?v=6tmbeLTHC_0).*
 
 | On YouTube | What happens |
 | --- | --- |
@@ -20,15 +28,47 @@ Playlet Controls runs in **Chrome and Brave**. [Playlet](https://github.com/iBic
 | **Add to Queue** | Line it up after the current video. Optionally save it to your YouTube Watch Later at the same time. |
 | **Watch Later** | Save it to your signed-in YouTube account, even when the TV is off. |
 
-## Why I built it
+## Install with AI
 
-I kept leaving YouTube tabs open because I didn’t want to lose a good interview or forget a video I’d found. By the time I sat down to work, my browser was full of things I wanted to watch later.
+Use the copy button in the top-right corner of the prompt and paste it into an AI assistant that can control your computer. Keep your Roku remote handy. Your browser may ask you to approve the installation or choose a folder.
 
-I wanted to put a podcast on the TV, get back to work and have the rest waiting for me that evening. That’s what Playlet Controls is for.
+```text
+Set up Playlet Controls for me in desktop Brave or Chrome.
+Use the existing extension from this repository only.
+https://github.com/matthewbradbury98-source/Playlet-Controls
+
+Read the README and review the code and permissions. Check
+which browser I use and whether Playlet Controls is installed.
+Keep my current setup if it works. Don't install a second copy.
+
+1. Help me open Playlet on my Roku, or find it in the Roku
+   Store if needed. Check that both devices use the same
+   trusted home network.
+2. For a new install, download the main branch ZIP and extract
+   it to a permanent folder. Explain the permissions before
+   I approve installation. In the browser's Extensions page,
+   use Developer mode and Load unpacked. Select PlayletControls
+   (the folder with manifest.json) and pin the extension.
+3. Help me find the Roku IP under Settings → Network → About.
+   In Set up Roku, enter it and choose Connect to Playlet.
+   Request local access only to this Roku. Check the connection.
+4. Check that Play Now, Add to Queue and Watch Later appear
+   on a video. Show me how to queue videos from Open tabs.
+   Offer automatic Watch Later saving and Shuffle My Music
+   with my YouTube Music Replay Mix as optional settings.
+5. Ask before starting playback, changing the queue or saving
+   anything to my account. Keep all my tabs open. Leave Roku
+   developer mode, other apps and advanced controls alone.
+   Never ask for passwords or sign-in codes. Don't spend money.
+
+Do what you can directly. If I need to click something, guide me
+one step at a time in plain English. Tell me what worked, what
+you tested and what still needs my attention.
+```
 
 ## Get started
 
-You’ll need a Roku TV or Roku player with [Playlet](https://github.com/iBicha/playlet#installation) installed, and a computer on the same trusted home network. Use desktop Chrome or Brave based on Chromium 120 or newer.
+For manual setup, you’ll need a Roku TV or Roku player with [Playlet](https://github.com/iBicha/playlet#installation) installed, and a computer on the same trusted home network. Use desktop Chrome or Brave based on Chromium 120 or newer.
 
 1. **Download the extension.** On this page, choose **Code → Download ZIP**. Extract it somewhere you can leave it.
 2. **Load it in your browser.** Open `chrome://extensions` in Chrome or `brave://extensions` in Brave. Turn on **Developer mode** on that browser page. Choose **Load unpacked** and select the **PlayletControls** folder containing `manifest.json`.
@@ -38,7 +78,15 @@ You’ll need a Roku TV or Roku player with [Playlet](https://github.com/iBicha/
 
 The basic setup uses Playlet directly. Leave **Advanced remote controls** off for queueing, Watch Later and music. There is no Roku developer installation, computer helper or iCloud account required for these features.
 
+## Why I built it
+
+I kept leaving YouTube tabs open because I didn’t want to lose a good interview or forget a video I’d found. By the time I sat down to work, my browser was full of things I wanted to watch later.
+
+I wanted to put a podcast on the TV, get back to work and have the rest waiting for me that evening. That’s what Playlet Controls is for.
+
 ## See the controls
+
+![A 15-second tour of selecting YouTube tabs, playing a podcast, shuffling music, restoring Watch Later and connecting a Roku](docs/demo.gif)
 
 | Choose what to watch | Take control from your desk |
 | --- | --- |
@@ -50,7 +98,7 @@ The basic setup uses Playlet directly. Leave **Advanced remote controls** off fo
 | <img src="docs/shuffle.png" width="380" alt="Shuffle My Music with an empty Up next list"> | <img src="docs/restore.png" width="380" alt="Selecting two saved videos for restoration from Watch Later"> |
 | **Shuffle My Music** picks from your YouTube Replay Mix. It skips tracks already in the queue. If videos are waiting, the music goes after them. Otherwise it starts now. | **Watch Later → Restore queue** lets you choose saved videos after a restart. Review the titles first. YouTube may not know what you finished on the TV. |
 
-The screenshots and demo use the extension’s interface with fictional videos and an example Roku. Some screens show optional controls.
+The demo and popup examples in this section use fictional titles and an example Roku. Some show optional controls.
 
 <details>
 <summary><strong>Connection screen and changing your Roku</strong></summary>
